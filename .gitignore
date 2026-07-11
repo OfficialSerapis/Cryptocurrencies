@@ -1,53 +1,31 @@
-# Dependencies
-node_modules/
-dist/
-build/
+# Node modules
+/node_modules
 
-# Environment variables
+# Compilation output
+/dist
+
+# pnpm deploy output
+/bundle
+
+# Hardhat Build Artifacts
+/artifacts
+
+# Hardhat compilation (v2) support directory
+/cache
+
+# Typechain output
+/types
+
+# Environment files
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
 
-# Logs
-logs
-*.log
-npm-debug.log*
+# Hardhat coverage reports
+/coverage
 
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
+# Gas snapshot files
+/.gas-snapshot
 
-# Coverage directory
-coverage/
-*.lcov
-
-# Editor directories
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# Temporary / junk files
-*.tmp
-*.temp
-Local State
-Account Web Data*
-LOG.old
-*.journal
-Context.dbg.json
-ERC20.dbg.json
-*.dbg.json
-
-# Large binary files (if any)
-*.zip
-*.rar
-
-# Hardhat / Blockchain
-cache/
-artifacts/
+# Snapshot cheatcodes output
+/snapshots
