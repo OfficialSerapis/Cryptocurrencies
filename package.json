@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "hardhat test",
-    "deploy": "hardhat run scripts/deploy.mjs --network hardhat"
+    "deploy": "hardhat run scripts/deploy.mjs --network sepolia",
+    "build": "vite build",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
   "keywords": [],
   "author": "",
@@ -24,10 +27,12 @@
     "@nomicfoundation/hardhat-verify": "^3.1.4",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "chai": "^6.3.0",
     "hardhat": "^3.21.2",
     "mocha": "^12.0.3",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.4.1"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.6.1",
@@ -40,11 +45,14 @@
     "env-paths": "^2.2.1",
     "esbuild": "^0.28.1",
     "ethereum-cryptography": "^2.2.1",
+    "ethers": "^6.17.0",
     "fast-equals": "^5.4.0",
     "json-stream-stringify": "^3.1.7",
     "micro-eth-signer": "^0.14.0",
     "micro-packed": "^0.7.3",
     "p-map": "^7.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "readdirp": "^4.1.2",
     "resolve.exports": "^2.0.3",
     "rfdc": "^1.4.1",
