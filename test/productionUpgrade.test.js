@@ -44,4 +44,31 @@ describe("Production-grade token upgrade", function () {
     const product = await processor.products(1n);
     expect(product.stock).to.equal(9n);
   });
+
+  it("prevents minting by anyone except the owner", async function () {
+    const [owner, buyer] = await ethers.getSigners();
+    const SeleniumCoin = await ethers.getContractFactory("SeleniumCoin");
+    const selenium = await SeleniumCoin.deploy(owner.address);
+
+    await expect(
+      selenium.connect(buyer).mint(buyer.address, 1n * 10n ** 18n)
+    ).to.be.revertedWithCustomError(selenium, "OwnableUnauthorizedAccount");
+  });
+
+  it("pauses and resumes token transfers", async function () {
+    const [owner, buyer] = await ethers.getSigners();
+    const SeleniumCoin = await ethers.getContractFactory("SeleniumCoin");
+    const selenium = await SeleniumCoin.deploy(owner.address);
+
+    await selenium.mint(owner.address, 100n * 10n ** 18n);
+    await selenium.pause();
+
+    await expect(
+      selenium.transfer(buyer.address, 10n * 10n ** 18n)
+    ).to.be.revertedWithCustomError(selenium, "EnforcedPause");
+
+    await selenium.unpause();
+    await selenium.transfer(buyer.address, 10n * 10n ** 18n);
+    expect(await selenium.balanceOf(buyer.address)).to.equal(10n * 10n ** 18n);
+  });
 });
